@@ -19,6 +19,8 @@ I am an *Allievo* in the **II Level Honours Programme** in [Data Science](https:
 
 Together with that, I am pursuing an **MSc** in [Data Science and Business Informatics](https://didattica.di.unipi.it/en/master-programme-in-data-science-and-business-informatics/) at the **University of Pisa**.
 
+I am also a **Student Fellow** of the **University College** of [The Aspen Institute](https://www.aspeninstitute.org/) in Italy.
+
 Lately, I’ve been experimenting with **reinforcement learning and reasoning**, **post-training**, **optimization** and (more broadly) **XAI**. Given how easily I get hooked on things, I’m still finding my direction in research, and I’m curious to see which questions stay with me.
 
 ## Before all this
