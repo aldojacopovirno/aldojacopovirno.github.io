@@ -5,9 +5,12 @@ description: >-
   Thoughts on quantitative methods, statistical inference, machine learning,
   and the philosophy of prediction and uncertainty.
 permalink: /blog/
+seo:
+  type: CollectionPage
 ---
 
-## Blog
+# Blog
+{: .page-title}
 
 {% if site.posts.size == 0 %}
 <p>No posts yet. Check back soon!</p>

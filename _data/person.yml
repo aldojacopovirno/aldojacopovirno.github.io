@@ -1,0 +1,43 @@
+# Single source for the structured data (_includes/schema.html) and llms.txt.
+given_name: Aldo Jacopo
+family_name: Virno
+affiliations:
+  - name: Sant’Anna School of Advanced Studies
+    url: https://www.santannapisa.it/en
+    role: Allievo, II Level Honours Programme in Data Science
+  - name: University of Pisa
+    url: https://www.unipi.it/
+    role: MSc student in Data Science and Business Informatics
+alumni_of:
+  - name: University of Naples “Parthenope”
+    url: https://www.uniparthenope.it/
+    role: BSc in Statistics and Computer Science for Business, Finance, and Insurance
+member_of:
+  - name: The Aspen Institute
+    url: https://www.aspeninstitute.org/
+    role: Student Fellow of the University College in Italy
+  - name: Lead The Future
+    url: https://leadthefuture.tech
+    role: Mentee and ambassador
+topics:
+  - Reinforcement learning
+  - Reasoning
+  - Post-training
+  - Optimization
+  - Explainable AI (XAI)
+  - Bayesian neural networks
+  - Hawkes processes
+  - Monte Carlo methods
+projects:
+  - name: "(Elements of) Programming and Algorithms for Data Science"
+    url: https://github.com/aldojacopovirno/pa4ds
+    description: A collection of bite-sized Python exercises
+  - name: Multi-class Satellite Terrain Classification
+    url: https://github.com/aldojacopovirno/ai4p-hackathon
+    description: Lightweight CNN with HSV/RGB filtering, built for the AI4Purpose Hackathon
+  - name: Hybrid Heart Classifier
+    url: https://github.com/aldojacopovirno/hybrid-heart-classifier
+    description: Heart disease classification through statistical–mathematical hybridization
+  - name: Semantic Retrieval Engine
+    url: https://github.com/aldojacopovirno/semantic-retrieval-engine
+    description: Multi-feature model for contextual and keyword-aware search

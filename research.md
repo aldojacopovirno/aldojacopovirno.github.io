@@ -3,9 +3,13 @@ layout: default
 title: Research & Conferences
 description: Selected research, projects, and talks by Aldo Jacopo Virno.
 permalink: /research/
+last_modified_at: 2026-11-15
+seo:
+  type: CollectionPage
 ---
 
-## Research
+# Research
+{: .page-title}
 
 * **Virno A. J.** (2026) *Hawkes Processes and Monte Carlo Methods for Bitcoin Dynamics Under Geopolitical Shocks.* Working paper.
 

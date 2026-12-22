@@ -1,4 +1,5 @@
 title: Aldo Jacopo Virno
+tagline: Data Science & Machine Learning
 url: "https://aldojacopovirno.github.io"
 baseurl: ""
 
@@ -14,15 +15,13 @@ author:
 social:
   name: Aldo Jacopo Virno
   links:
+    - https://orcid.org/0009-0000-3426-6438
     - https://github.com/aldojacopovirno
     - https://www.linkedin.com/in/aldo-jacopo-virno
     - https://www.youtube.com/@aldojacopovirno
 
 # Open Graph Defaults
 image: /images/banner.jpeg
-logo: /bits-logo.png
-twitter:
-  card: summary_large_image
 
 # Google Verification
 google_site_verification: 3SI9ZXUjosiwm72DIjFmVpRY8xmhSEjwhYAfA0tfW8Q
@@ -32,7 +31,7 @@ lang: en_US
 timezone: Europe/Rome
 
 # Footer "Last updated" date (YYYY-MM-DD); override per page with `last_updated` in front matter
-last_updated: 2026-11-13
+last_updated: 2026-12-23
 
 # Favicon
 favicon: /favicon.ico
@@ -46,7 +45,16 @@ plugins:
   - jekyll-feed
 
 future: true
-#ins_logo: "./bits-logo.png"
+
+# Setting this replaces Jekyll 3's defaults, so they are repeated here
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/
+  - README.md
+  - images/README.md
+  - bits-logo.png
 
 tracking_id: #
 

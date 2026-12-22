@@ -1,0 +1,90 @@
+{%- assign person = site.data.person -%}
+{%- assign home_url = '/' | absolute_url -%}
+{%- assign person_id = home_url | append: '#person' -%}
+{%- assign website_id = home_url | append: '#website' -%}
+{%- assign page_url = page.url | replace: '/index.html', '/' | absolute_url -%}
+{%- assign page_type = page.seo.type | default: 'WebPage' -%}
+{%- assign page_title = page.title | default: site.title | strip_html | remove: '"' -%}
+{%- assign page_description = page.description | default: site.description | strip_html | strip -%}
+{%- assign modified = page.last_modified_at | default: page.date -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": {{ website_id | jsonify }},
+      "url": {{ home_url | jsonify }},
+      "name": {{ site.title | jsonify }},
+      "inLanguage": "en",
+      "publisher": { "@id": {{ person_id | jsonify }} }
+    },
+    {
+      "@type": "Person",
+      "@id": {{ person_id | jsonify }},
+      "name": {{ site.title | jsonify }},
+      {%- if page_type == 'ProfilePage' %}
+      "givenName": {{ person.given_name | jsonify }},
+      "familyName": {{ person.family_name | jsonify }},
+      "description": {{ site.description | strip | jsonify }},
+      "affiliation": [
+        {%- for org in person.affiliations %}
+        { "@type": "CollegeOrUniversity", "name": {{ org.name | jsonify }}, "url": {{ org.url | jsonify }} }{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ],
+      "alumniOf": [
+        {%- for org in person.alumni_of %}
+        { "@type": "CollegeOrUniversity", "name": {{ org.name | jsonify }}, "url": {{ org.url | jsonify }} }{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ],
+      "memberOf": [
+        {%- for org in person.member_of %}
+        { "@type": "Organization", "name": {{ org.name | jsonify }}, "url": {{ org.url | jsonify }} }{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ],
+      "knowsAbout": {{ person.topics | jsonify }},
+      {%- endif %}
+      "sameAs": {{ site.social.links | jsonify }},
+      "url": {{ home_url | jsonify }}
+    },
+    {
+      "@type": {{ page_type | jsonify }},
+      "@id": {{ page_url | jsonify }},
+      "url": {{ page_url | jsonify }},
+      "name": {{ page_title | jsonify }},
+      "description": {{ page_description | jsonify }},
+      "inLanguage": "en",
+      {%- if modified %}
+      "dateModified": {{ modified | date_to_xmlschema | jsonify }},
+      {%- endif %}
+      {%- if page_type == 'ProfilePage' %}
+      "mainEntity": { "@id": {{ person_id | jsonify }} },
+      {%- elsif page_type == 'BlogPosting' %}
+      "headline": {{ page_title | jsonify }},
+      "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+      "author": { "@id": {{ person_id | jsonify }} },
+      "mainEntityOfPage": {{ page_url | jsonify }},
+      {%- if page.image %}
+      "image": {{ page.image | absolute_url | jsonify }},
+      {%- endif %}
+      {%- if page.tags.size > 0 %}
+      "keywords": {{ page.tags | jsonify }},
+      {%- endif %}
+      {%- else %}
+      "about": { "@id": {{ person_id | jsonify }} },
+      {%- endif %}
+      "isPartOf": { "@id": {{ website_id | jsonify }} }
+    }
+    {%- if page_type == 'BlogPosting' %},
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ home_url | jsonify }} },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": {{ '/blog/' | absolute_url | jsonify }} },
+        { "@type": "ListItem", "position": 3, "name": {{ page_title | jsonify }}, "item": {{ page_url | jsonify }} }
+      ]
+    }
+    {%- endif %}
+  ]
+}
+</script>

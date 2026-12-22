@@ -1,0 +1,40 @@
+---
+layout: null
+permalink: /llms.txt
+---
+{%- assign person = site.data.person -%}
+# {{ site.title }}
+
+> {{ site.description | strip }}
+
+## Affiliations and education
+{% for org in person.affiliations %}
+- {{ org.role }}, [{{ org.name }}]({{ org.url }})
+{%- endfor %}
+{%- for org in person.member_of %}
+- {{ org.role }}, [{{ org.name }}]({{ org.url }})
+{%- endfor %}
+{%- for org in person.alumni_of %}
+- {{ org.role }}, [{{ org.name }}]({{ org.url }}) (completed)
+{%- endfor %}
+
+## Topics
+
+{{ person.topics | join: ", " }}
+
+## Pages
+
+- [About]({{ '/' | absolute_url }}): background, education and current interests
+- [Research]({{ '/research/' | absolute_url }}): working papers, projects and talks. The working papers and the thesis are unpublished and not publicly available.
+- [Blog]({{ '/blog/' | absolute_url }}): essays on rationality, statistics and machine learning
+- [Public profiles]({{ '/contact/' | absolute_url }}): GitHub, LinkedIn, YouTube and ORCID
+
+## Public code
+{% for project in person.projects %}
+- [{{ project.name }}]({{ project.url }}): {{ project.description }}
+{%- endfor %}
+
+## Essays
+{% for post in site.posts %}
+- [{{ post.title | remove: '"' }}]({{ post.url | absolute_url }}): {{ post.description | strip }}
+{%- endfor %}

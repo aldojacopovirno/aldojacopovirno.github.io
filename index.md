@@ -1,8 +1,9 @@
 ---
 layout: default
-title: Aldo Jacopo Virno - Data Science & Machine Learning
+title: Aldo Jacopo Virno
+last_modified_at: 2026-12-23
 seo:
-  type: Person
+  type: ProfilePage
 image: /images/banner.jpeg
 ---
 
